@@ -1,0 +1,171 @@
+/* DEVELOPER: Daniel Nizami, IS117-001, Fall 2026 */
+
+:root {
+  --ink: rgb(18, 33, 55);
+  --paper: rgb(243, 246, 251);
+  --line: rgb(214, 223, 236);
+  --blue: rgb(35, 77, 140);
+  --red: rgb(170, 0, 0);
+  --gold: rgb(255, 204, 119);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+a { color: var(--blue); }
+:focus-visible { outline: 3px solid rgb(39, 111, 189); outline-offset: 4px; }
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 1100;
+  padding: 8px 16px;
+  transform: translateY(-200%);
+  background: rgb(255, 255, 255);
+}
+
+.skip-link:focus { transform: none; }
+.site-header { background: var(--red); border-bottom: 1px solid var(--red); }
+.navbar { padding-block: 13px; }
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 750;
+  color: rgb(255, 255, 255);
+}
+
+.navbar-nav { gap: clamp(0px, 1.2vw, 16px); }
+.navbar .nav-link { color: rgb(255, 255, 255); font-weight: 600; }
+.navbar .nav-link.active, .navbar .nav-link:hover { color: rgb(255, 255, 255); }
+.navbar-toggler { background-color: rgb(255, 255, 255); }
+.navbar .nav-link.active { text-decoration: underline; text-underline-offset: 5px; }
+.dropdown-menu { --bs-dropdown-link-active-bg: var(--blue); border-color: var(--line); }
+
+.hero {
+  background: rgb(243, 246, 251);
+  padding-block: clamp(40px, 6vw, 92px);
+}
+
+.hero-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: clamp(20px, 3vw, 32px);
+}
+
+.hero-photo {
+  width: clamp(128px, 18vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.eyebrow {
+  font-size: 14px;
+  font-weight: 750;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+
+h1, h2, h3 { font-weight: 750; line-height: 1.12; }
+.hero h1 {
+  font-size: clamp(42px, 6.25vw, 92px);
+  letter-spacing: -1px;
+  margin-bottom: 18px;
+}
+
+.hero-summary { max-width: 752px; font-size: clamp(17px, 1.8vw, 21px); margin-bottom: 16px; }
+.btn { font-weight: 700; padding: 10px 16px; }
+.btn-accent {
+  --bs-btn-color: rgb(255, 255, 255);
+  --bs-btn-bg: var(--red);
+  --bs-btn-border-color: var(--red);
+  --bs-btn-hover-color: rgb(255, 255, 255);
+  --bs-btn-hover-bg: rgb(130, 0, 0);
+  --bs-btn-hover-border-color: rgb(130, 0, 0);
+  --bs-btn-active-color: rgb(255, 255, 255);
+  --bs-btn-active-bg: rgb(130, 0, 0);
+  --bs-btn-active-border-color: rgb(130, 0, 0);
+  --bs-btn-disabled-color: rgb(255, 255, 255);
+  --bs-btn-disabled-bg: var(--red);
+  --bs-btn-disabled-border-color: var(--red);
+}
+
+.home-sections, .interior-layout, .contact-layout { padding-block: clamp(32px, 5vw, 62px); }
+.home-contact { padding: clamp(20px, 3vw, 32px); }
+.home-contact h2 { font-size: clamp(25px, 3vw, 36px); margin-bottom: 20px; }
+.home-contact .btn { background: var(--red); border-color: var(--red); color: rgb(255, 255, 255); }
+.home-contact .btn:hover, .home-contact .btn:focus-visible { background: rgb(130, 0, 0); border-color: rgb(130, 0, 0); color: rgb(255, 255, 255); }
+.home-sections > h2 { font-size: clamp(25px, 3vw, 36px); margin-bottom: 20px; letter-spacing: -1px; }
+.hero-layout, .home-contact, .portfolio-card, .detail-card, .interior-aside { border: 1px solid var(--red); border-radius: 11px; background: rgb(255, 255, 255); }
+.portfolio-card { overflow: hidden; box-shadow: 0 3px 8px rgb(28 52 85 / 0.0392); }
+.portfolio-card:hover, .portfolio-card:focus-within { border-color: var(--red); }
+.portfolio-card .card-body { padding: 19px; }
+.portfolio-card h3 { font-size: 20px; }
+.portfolio-card a { text-decoration: none; }
+.portfolio-card a:hover { text-decoration: underline; }
+.portfolio-card:focus-within { outline: 3px solid rgb(39, 111, 189); outline-offset: 3px; }
+
+.interior-aside { padding: 18px; margin-bottom: 16px; }
+.interior-aside h2 { font-size: 17px; margin-bottom: 9px; }
+.skill-category { display: inline-block; border: 0; padding: 4px 0; background: none; color: rgb(0, 0, 0); font: inherit; text-align: left; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.skill-category[aria-pressed="true"] { font-weight: 750; }
+.interior-aside a { display: inline-block; padding-block: 4px; text-underline-offset: 3px; }
+.interior-aside [aria-current] { font-weight: 750; }
+.detail-card + .detail-card { margin-top: 16px; }
+.detail-card .card-body { padding: clamp(18px, 3vw, 32px); }
+.detail-card h2 { font-size: clamp(20px, 2.4vw, 26px); margin-bottom: 10px; }
+.detail-card p { max-width: 66ch; }
+.detail-card .role-date { font-size: 15px; }
+.detail-card li + li { margin-top: 6px; }
+.detail-card p:last-child { margin-bottom: 0; }
+.course-entry {
+  display: grid;
+  grid-template-columns: clamp(78px, 18vw, 112px) minmax(0, 1fr);
+  gap: 10px;
+  padding-block: 9px;
+  border-bottom: 1px solid var(--line);
+}
+.course-entry:last-child { border-bottom: 0; padding-bottom: 0; }
+.course-entry dt { font-size: 14px; }
+.course-entry dd { margin: 0; }
+.course-detail { display: block; font-size: 14px; }
+
+.contact-card { max-width: 736px; margin-inline: auto; }
+.form-label { font-weight: 650; }
+.form-note { font-weight: 400; }
+.form-control, .form-select { min-height: 45px; border-color: var(--red); }
+.form-control:focus, .form-select:focus, .dropdown-menu, .modal-content { border-color: var(--red); }
+.form-status:not(:empty) { margin-top: 16px; color: rgb(36, 75, 53); }
+.site-footer { padding-block: 22px; color: rgb(255, 255, 255); background: var(--red); font-size: 14px; }
+.footer-link { border: 0; padding: 0; background: transparent; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer :focus-visible, .hero :focus-visible { outline-color: var(--gold); }
+
+@media (min-width: 768px) {
+  .interior-aside { width: 26%; margin-bottom: 0; }
+  .interior-content { width: 70%; }
+}
+
+@media (max-width: 767.98px) {
+  .hero-layout { gap: 16px; }
+  .hero-layout > div { min-width: 0; }
+  .hero-photo { width: clamp(72px, 22vw, 128px); }
+  .navbar-collapse { padding-top: 10px; }
+  .navbar .dropdown-menu { margin-bottom: 6px; }
+}
+
+/* Use black text on the main content's light backgrounds. */
+main, main h1, main h2, main h3, main p, main li, main dt, main dd,
+main a, main label, .dropdown-menu a,
+.modal-content { color: rgb(0, 0, 0); }

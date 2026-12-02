@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- DEVELOPER: Daniel Nizami, IS117-001, Fall 2026 -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Daniel Nizami about IT opportunities, internships, or projects.">
+  <title>Contact | Daniel Nizami</title>
+  <link rel="stylesheet" href="assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script defer src="assets/bootstrap/bootstrap.bundle.min.js"></script>
+  <script defer src="assets/js/contact.js"></script>
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navbar navbar-expand-md" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand" href="index.html">Daniel Nizami</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Courses</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="courses.html">Courses overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="njit-courses.html">NJIT Courses</a></li>
+                <li><a class="dropdown-item" href="bcc-courses.html">BCC Courses</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Experience</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="experience.html">Experience overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="experience.html#inventory">Inventory Specialist</a></li>
+                <li><a class="dropdown-item" href="experience.html#management">Area Manager II</a></li>
+                <li><a class="dropdown-item" href="experience.html#area-manager-i">Area Manager I</a></li>
+                <li><a class="dropdown-item" href="experience.html#process">Process Assistant</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">Skills</button>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="skills.html">Skills overview</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="skills.html?category=school">School Skills</a></li>
+                <li><a class="dropdown-item" href="skills.html?category=work">Work Skills</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main id="main" class="flex-grow-1" tabindex="-1">
+    <div class="container contact-layout">
+      <section class="card detail-card contact-card" aria-labelledby="contact-title">
+        <div class="card-body">
+          <h2 id="contact-title">Contact interest form</h2>
+          <p id="form-help" class="form-note">This demo checks your entries in your browser. It does not send a message. All fields except Company are required.</p>
+          <form id="contact-form" aria-describedby="form-help">
+            <div class="mb-3">
+              <label class="form-label" for="full-name">Name</label>
+              <input class="form-control" id="full-name" name="name" type="text" autocomplete="name" maxlength="120" required>
+            </div>
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label" for="company">Company <span class="form-note">(optional)</span></label>
+                <input class="form-control" id="company" name="company" type="text" autocomplete="organization" maxlength="120">
+              </div>
+              <div class="col-sm-6">
+                <label class="form-label" for="email">Email</label>
+                <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="reason">Reason for contact</label>
+              <select class="form-select" id="reason" name="reason" required>
+                <option value="" selected disabled>Select a reason</option>
+                <option>Job opportunity</option>
+                <option>Internship opportunity</option>
+                <option>Professional networking</option>
+                <option>Project opportunity</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="mb-4">
+              <label class="form-label" for="message">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="5" maxlength="2500" required></textarea>
+            </div>
+            <button class="btn btn-accent" id="send-message" type="submit" disabled>Send message</button>
+            <noscript><p class="mt-3 mb-0">Enable JavaScript to try the demo form.</p></noscript>
+            <p class="form-status mb-0" id="form-status" role="status"></p>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer mt-auto">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span>&copy; Daniel Nizami, IS117-001, Fall 2026</span>
+      <div class="d-flex flex-wrap gap-3">
+        <button class="footer-link" type="button" data-bs-toggle="modal" data-bs-target="#terms">Terms of Service</button>
+        <button class="footer-link" type="button" data-bs-toggle="modal" data-bs-target="#privacy">Privacy Statement</button>
+      </div>
+    </div>
+  </footer>
+  <div class="modal fade" id="terms" tabindex="-1" aria-labelledby="terms-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="terms-title">Terms of Service</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0">This portfolio is provided for informational purposes and describes my coursework and experience. Links to other websites are governed by those sites’ own terms.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal fade" id="privacy" tabindex="-1" aria-labelledby="privacy-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="privacy-title">Privacy Statement</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body"><p class="mb-0">The demo contact form validates your entries in your browser. It does not transmit or store the information entered. The website host may receive routine technical information when your browser loads the site.</p></div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
